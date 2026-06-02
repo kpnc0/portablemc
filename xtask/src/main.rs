@@ -122,7 +122,7 @@ fn dist(target: Option<&str>) -> ExitCode {
             "x86_64-pc-windows-gnu" => "Windows (x86_64, MinGW, 10+, Server 2016+)",
             "i686-pc-windows-msvc" => "Windows (x86, MSVC, 10+, Server 2016+, Pentium 4)",
             "i686-unknown-linux-gnu" => "Linux (x86, kernel 3.2+, glibc 2.17+, Pentium 4)",
-            "x86_64-unknown-linux-gnu" => "Linux (x86_64, kernel 3.2+, glibc 2.17+)",
+            "x86_64-unknown-linux-musl" => "Linux (x86_64, musl, statically linked)",
             "aarch64-unknown-linux-gnu" => "Linux (aarch64, kernel 4.1+, glibc 2.17+)",
             "arm-unknown-linux-gnueabi" => "Linux (armv6, kernel 3.2+, glibc 2.17)",
             "arm-unknown-linux-gnueabihf" => "Linux (armv6-hf, kernel 3.2+, glibc 2.17)",

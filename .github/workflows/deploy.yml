@@ -72,6 +72,7 @@ jobs:
           - i686-pc-windows-msvc
           - aarch64-unknown-linux-gnu
           - arm-unknown-linux-gnueabihf
+          - x86_64-unknown-linux-musl
         include:
           # ubuntu-24.04 (x86_64)
           - target: x86_64-unknown-linux-gnu
@@ -107,6 +108,13 @@ jobs:
               echo 'OPENSSL_INCLUDE_DIR=/usr/include' >> $GITHUB_ENV
               echo 'OPENSSL_LIB_DIR=/usr/lib/arm-linux-gnueabihf' >> $GITHUB_ENV
               echo 'CARGO_TARGET_ARM_UNKNOWN_LINUX_GNUEABIHF_LINKER=/usr/bin/arm-linux-gnueabihf-gcc' >> $GITHUB_ENV
+          - target: x86_64-unknown-linux-musl
+            image: ubuntu-24.04
+            setup: |
+              sudo apt update
+              sudo apt install musl-tools
+              echo 'OPENSSL_STATIC=1' >> $GITHUB_ENV
+              echo 'CARGO_TARGET_X86_64_UNKNOWN_LINUX_MUSL_LINKER=musl-gcc' >> $GITHUB_ENV
 
     steps:
 
